@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body class="container mt-4">
+<h2 class="text-center">Quản Lý Địa Danh Du Lịch </h2>
+<form th:action="@{/attraction}" method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Tìm theo tên, địa chỉ">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Tìm kiếm</button>
+    </div>
+</form>
+<a th:href="@{/attraction/add}" class="btn btn-success mb-3">Thêm địa danh mới</a>
+<div th:if="${#lists.isEmpty(list)}" class="alert alert-warning">
+    Hiện chưa có địa danh nào.
+</div>
+
+<table th:if="${!#lists.isEmpty(list)}" class="table table-hover align-middle">
+    <thead class="table-dark">
+    <tr>
+        <th>STT</th>
+        <th>Tên địa danh</th>
+        <th>Tỉnh/Thành phố</th>
+        <th>Đánh giá</th>
+        <th>Hình ảnh</th>
+        <th>Hành Động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${list}">
+        <td th:text="${aStat.count}"></td>
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.location}"></td>
+        <td th:text="${a.rating}"></td>
+        <td>
+            <img th:src="${a.coverImage}" width="50" height="50" class="rounded-circle shadow-sm">
+        </td>
+        <td>
+            <a th:href="@{/attraction/edit/{id}(id=${a.id})}" class="btn btn-sm btn-warning">Sửa</a>
+            <a th:href="@{/attraction/delete/{id}(id=${a.id})}"
+               class="btn btn-sm btn-danger"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa địa danh này?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<footer class="mt-100">
+    <h3 class="text-center">Cảm ơn bạn đã sử dụng</h3>
+</footer>
+</body>
+</html>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
